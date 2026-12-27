@@ -1,0 +1,13 @@
+; Copy to pjsip_auth.conf and set real passwords
+
+[201]
+type=auth
+auth_type=userpass
+username=201
+password=
+
+[202]
+type=auth
+auth_type=userpass
+username=202
+password=
