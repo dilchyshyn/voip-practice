@@ -1,0 +1,21 @@
+services:
+  asterisk:
+    build: .
+    container_name: asterisk
+    volumes:
+      - ./pjsip.conf:/etc/asterisk/pjsip.conf:ro,z
+      - ./pjsip_auth.conf:/etc/asterisk/pjsip_auth.conf:ro,z
+      - ./extensions.conf:/etc/asterisk/extensions.conf:ro,z
+      - ./modules.conf:/etc/asterisk/modules.conf:ro,z
+    networks:
+      voip:
+        ipv4_address: 172.30.0.10
+
+networks:
+  voip:
+    driver_opts:
+      com.docker.network.bridge.name: voip0
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          gateway: 172.30.0.1

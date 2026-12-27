@@ -1,0 +1,13 @@
+sip_listen 172.30.0.1:5072
+net_interface voip0
+audio_player pipewire
+audio_source pipewire
+audio_alert pipewire
+module_path /usr/lib64/baresip/modules
+module stdio.so
+module g711.so
+module auconv.so
+module auresamp.so
+module pipewire.so
+module_app account.so
+module_app menu.so
